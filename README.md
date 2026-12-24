@@ -116,3 +116,127 @@ fonctionnelle de gestion des demandes internes.
 
 Elle permet de mettre en pratique les fondamentaux
 de la programmation Python.
+---
+
+# ProManager V1 - Programmation orientée objet
+
+## Présentation
+
+ProManager V1 est une évolution de ProManager V0.
+
+Cette version utilise la programmation orientée objet
+pour organiser les demandes internes d'une entreprise.
+
+Elle repose sur trois classes principales :
+
+- Utilisateur
+- Demande
+- Gestionnaire
+
+## Architecture du projet
+
+### modeles.py
+
+Contient les classes :
+
+- Utilisateur : représente un collaborateur ou un responsable.
+- Demande : représente une demande et ses règles métier.
+
+### gestionnaire.py
+
+Contient la classe Gestionnaire.
+
+Elle permet de :
+
+- Créer une demande.
+- Rechercher une demande.
+- Lister les demandes.
+- Filtrer par priorité.
+- Affecter une demande.
+- Clôturer une demande.
+
+### app_v1.py
+
+Contient l'interface console de ProManager V1.
+
+### verification_v1.py
+
+Contient les tests automatiques des règles métier.
+
+## Lancement de ProManager V1
+
+Depuis le dossier du projet :
+
+Sous Windows :
+
+```powershell
+py app_v1.py
+```
+
+Sous macOS :
+
+```bash
+python3 app_v1.py
+```
+
+## Fonctionnalités disponibles
+
+Le menu de ProManager V1 permet de :
+
+1. Créer une demande.
+2. Afficher toutes les demandes.
+3. Rechercher une demande par identifiant.
+4. Affecter une demande à un responsable.
+5. Clôturer une demande.
+6. Quitter l'application.
+
+Le filtrage par priorité est disponible dans
+la classe Gestionnaire, mais n'est pas encore
+accessible depuis le menu de la V1.
+
+## Règles métier
+
+- Un titre doit contenir au moins cinq caractères.
+- Les priorités autorisées sont Basse, Normale et Haute.
+- Une nouvelle demande possède le statut Nouvelle.
+- Une demande affectée passe au statut En cours.
+- Seule une demande En cours peut être clôturée.
+- Une demande clôturée ne peut plus être affectée.
+- Seul un utilisateur ayant le rôle responsable peut
+  recevoir une affectation.
+
+## Vérification des règles métier
+
+Pour exécuter les tests :
+
+```powershell
+py verification_v1.py
+```
+
+Résultat attendu :
+
+Tous les contrôles V1 réussissent
+
+## Limites du stockage
+
+ProManager V1 utilise uniquement un stockage en mémoire.
+
+Les demandes sont conservées pendant l'exécution
+de l'application.
+
+Lorsque le programme est fermé :
+
+- Les demandes disparaissent.
+- Les identifiants recommencent à 1.
+- Les affectations et les statuts sont perdus.
+
+Aucune base de données n'est utilisée dans cette version.
+
+## Évolutions futures
+
+Les prochaines versions pourront intégrer :
+
+- Une base de données SQLite.
+- Une sauvegarde permanente.
+- Une organisation en packages Python.
+- Des tests automatisés avec pytest.
