@@ -39,6 +39,29 @@ class Depot:
                     utilisateur.role
                 )
             )
+    def utilisateur(self, identifiant):
+        """Recherche un utilisateur dans SQLite."""
+
+        with connexion() as con:
+            con.row_factory = sqlite3.Row
+
+            ligne = con.execute(
+                """
+                SELECT id, nom, role
+                FROM utilisateurs
+                WHERE id = ?
+                """,
+                (identifiant,)
+            ).fetchone()
+
+        if ligne is None:
+            raise ValueError("Utilisateur introuvable")
+
+        return Utilisateur(
+            ligne["id"],
+            ligne["nom"],
+            ligne["role"]
+        )
 
     # ======================================
     # 2. CREER UNE DEMANDE

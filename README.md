@@ -339,3 +339,90 @@ SQLite du projet et ajoutent des données de test.
 - Utiliser une base temporaire pour les tests.
 - Ajouter une authentification.
 - Améliorer la gestion des utilisateurs.
+---
+
+# ProManager V3 - API web FastAPI
+
+## Présentation
+
+ProManager V3 ajoute une API REST développée avec FastAPI.
+
+Cette version réutilise les modèles métier et la base
+SQLite de ProManager V2.
+
+## Technologies
+
+- Python 3
+- FastAPI
+- Pydantic
+- Uvicorn
+- SQLite
+- HTML et JavaScript
+
+## Installation
+
+Depuis le dossier principal du projet :
+
+```powershell
+python -m pip install "fastapi>=0.115,<1" "pydantic>=2,<3" uvicorn
+```
+
+## Initialisation de SQLite
+
+```powershell
+python -c "from promanager.base import initialiser; initialiser()"
+```
+
+## Démarrage du serveur
+
+```powershell
+python -m uvicorn promanager.api:app --reload --host 127.0.0.1
+```
+
+## Accès à l'application
+
+Interface web :
+
+http://127.0.0.1:8000/
+
+Documentation Swagger :
+
+http://127.0.0.1:8000/docs
+
+Vérification du serveur :
+
+http://127.0.0.1:8000/sante
+
+## Routes disponibles
+
+- GET /sante
+- GET /demandes
+- GET /demandes/{numero}
+- POST /demandes
+- PUT /demandes/{numero}/responsable
+- POST /demandes/{numero}/cloture
+
+## Fonctionnalités
+
+- Consultation des demandes.
+- Création d'une demande.
+- Affectation à un responsable.
+- Clôture d'une demande.
+- Validation des données avec Pydantic.
+- Gestion des erreurs HTTP.
+- Conservation des données dans SQLite.
+
+## Interface web
+
+Le fichier promanager/index.html permet d'afficher
+les demandes depuis un navigateur.
+
+Le bouton Actualiser recharge la liste depuis l'API.
+
+## Limites
+
+- Application exécutée localement.
+- Absence d'authentification.
+- Utilisation de données fictives.
+- Interface HTML limitée à la consultation.
+- Base SQLite locale non publiée sur GitHub.
