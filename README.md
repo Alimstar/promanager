@@ -240,3 +240,102 @@ Les prochaines versions pourront intégrer :
 - Une sauvegarde permanente.
 - Une organisation en packages Python.
 - Des tests automatisés avec pytest.
+---
+
+# ProManager V2 - Architecture modulaire et SQLite
+
+## Présentation
+
+ProManager V2 est une évolution de ProManager V1.
+
+Cette version introduit :
+- Une architecture organisée en package Python.
+- Une base de données SQLite.
+- La persistance des demandes.
+- La séparation entre les modèles, la base de données,
+  le dépôt et l'interface console.
+
+## Architecture
+
+Le package `promanager` contient :
+
+- `__init__.py` : identification du package Python.
+- `modeles.py` : classes Utilisateur et Demande.
+- `base.py` : connexion et initialisation SQLite.
+- `depot.py` : opérations de stockage.
+- `console.py` : interface utilisateur.
+
+Le fichier `verification_v2.py` contient les tests automatiques.
+
+## Lancement de ProManager V2
+
+Depuis la racine du projet :
+
+```powershell
+py -m promanager.console
+```
+
+## Fonctionnalités disponibles
+
+1. Créer une demande.
+2. Afficher toutes les demandes.
+3. Rechercher une demande par identifiant.
+4. Affecter une demande à un responsable.
+5. Clôturer une demande.
+6. Quitter l'application.
+
+Le filtrage par priorité est disponible dans la classe
+Depot, mais n'est pas encore accessible depuis le menu.
+
+## Base de données SQLite
+
+La base de données est enregistrée dans :
+
+`promanager.db`
+
+Elle contient deux tables principales :
+
+- `utilisateurs`
+- `demandes`
+
+Les demandes sont conservées après la fermeture
+et le redémarrage de l'application.
+
+## Règles métier
+
+- Un titre doit contenir au moins cinq caractères.
+- Les priorités autorisées sont Basse, Normale et Haute.
+- Une nouvelle demande possède le statut Nouvelle.
+- Une demande affectée passe au statut En cours.
+- Seule une demande En cours peut être clôturée.
+- Une demande clôturée ne peut plus être affectée.
+- Seul un responsable peut recevoir une affectation.
+
+## Tests automatiques
+
+Pour exécuter les tests :
+
+```powershell
+py verification_v2.py
+```
+
+Résultat attendu :
+
+`Tous les contrôles V2 réussissent`
+
+Attention : les tests utilisent actuellement la base
+SQLite du projet et ajoutent des données de test.
+
+## Limites actuelles
+
+- Les utilisateurs de démonstration sont définis dans le code.
+- Il n'existe pas encore d'interface graphique.
+- La base SQLite est locale.
+- Les tests ne sont pas encore isolés dans une base temporaire.
+
+## Évolutions possibles
+
+- Ajouter une interface graphique.
+- Utiliser une base temporaire pour les tests.
+- Ajouter une authentification.
+- Améliorer la gestion des utilisateurs.
