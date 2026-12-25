@@ -426,3 +426,31 @@ Le bouton Actualiser recharge la liste depuis l'API.
 - Utilisation de données fictives.
 - Interface HTML limitée à la consultation.
 - Base SQLite locale non publiée sur GitHub.
+## Tableau de validation HTTP - ProManager V3
+
+| Test | Code HTTP | Résultat observé |
+|---|---|---|
+| GET /sante | 200 | Service opérationnel |
+| GET /demandes | 200 | Liste des demandes affichée |
+| GET /demandes/99999 | 404 | Demande introuvable |
+| POST /demandes | 201 | Demande créée |
+| PUT /demandes/5/responsable | 200 | Demande affectée à Moussa |
+| POST /demandes/5/cloture | 200 | Demande clôturée |
+| Deuxième clôture de la demande 5 | 409 | Clôture refusée |
+| Affectation après clôture | 409 | Affectation refusée |
+| GET /demandes/5 | 200 | Statut Clôturée conservé |
+| GET / | 200 | Interface HTML accessible |
+
+### Vérification de l'actualisation
+
+Une sixième demande intitulée
+"Problème de connexion WiFi" a été créée.
+
+Après affectation à Moussa, son statut est passé
+à "En cours".
+
+Le bouton Actualiser a permis de constater
+le changement sans duplication.
+
+Capture disponible :
+`exercices/capture_v3.png`
